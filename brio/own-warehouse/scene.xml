@@ -1,0 +1,282 @@
+<mujoco model="small_warehouse">
+  <!-- Stand-in for our own site: layout of the AWS RoboMaker Small Warehouse World
+       (github.com/aws-robotics/aws-robomaker-small-warehouse-world, MIT-0), collision
+       geometry as boxes. Metres, z up, floor top at z = 0. -->
+  <compiler meshdir="assets" angle="radian"/>
+  <option timestep="0.002"/>
+  <visual><headlight ambient="0.5 0.5 0.5" diffuse="0.6 0.6 0.6"/></visual>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.55 0.55 0.55" rgb2="0.5 0.5 0.5" width="512" height="512"/>
+    <material name="floor" texture="grid" texrepeat="10 10" reflectance="0.05"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 8" dir="0 0 -1" diffuse="0.8 0.8 0.8"/>
+    <geom name="floor" type="box" pos="0.000 0.000 -0.1" size="7.990 11.453 0.1" material="floor" friction="1 0.005 0.0001"/>
+    <body name="shelff_01_001" pos="-5.7876 -0.9566 3.2657" quat="1.000000 0 0 0.000000">
+      <geom name="shelff_01_001_g0" type="box" pos="0.0000 -0.0000 3.2747" size="1.0509 9.0234 0.0100" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelff_01_001_g1" type="box" pos="0.0000 -9.0134 0.0000" size="1.0509 0.0100 3.2647" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelff_01_001_g2" type="box" pos="1.0609 0.0000 0.0000" size="0.0100 9.0234 3.2647" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelff_01_001_g3" type="box" pos="0.0000 9.0334 0.0000" size="1.0509 0.0100 3.2647" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelff_01_001_g4" type="box" pos="-1.0409 0.0000 0.0000" size="0.0100 9.0234 3.2647" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelff_01_001_g5" type="box" pos="0.0000 -6.7888 -2.4338" size="1.0509 2.2346 0.8309" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelff_01_001_g6" type="box" pos="0.0000 -2.3672 -2.4338" size="1.0509 2.1870 0.8309" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelff_01_001_g7" type="box" pos="0.0000 -0.0952 -2.4438" size="1.0509 0.0850 0.8209" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelff_01_001_g8" type="box" pos="0.0000 2.1409 -1.6128" size="1.0509 2.1711 0.0100" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelff_01_001_g9" type="box" pos="0.0000 4.3969 -2.4438" size="1.0509 0.0850 0.8209" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelff_01_001_g10" type="box" pos="0.0000 6.6677 -1.6128" size="1.0509 2.2057 0.0100" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelff_01_001_g11" type="box" pos="0.0000 8.9484 -2.4438" size="1.0509 0.0750 0.8209" rgba="0.85 0.45 0.1 1"/>
+    </body>
+    <body name="shelfe_01_001" pos="4.7316 0.5793 1.3360" quat="1.000000 0 0 0.000000">
+      <geom name="shelfe_01_001_g0" type="box" pos="-1.9312 -0.0000 0.3629" size="0.0280 0.4399 0.9638" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_001_g1" type="box" pos="1.9406 0.0000 0.3629" size="0.0374 0.4399 0.9638" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_001_g2" type="box" pos="-0.0000 0.0000 -0.9438" size="1.9580 0.4399 0.3629" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_001_g3" type="box" pos="-0.0000 -0.4296 0.0000" size="1.9580 0.0103 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_001_g4" type="box" pos="-0.0000 0.0000 1.3167" size="1.9580 0.4399 0.0100" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_001_g5" type="box" pos="-0.0000 0.4464 0.0000" size="1.9580 0.0134 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_001_g6" type="box" pos="-0.0041 -0.0034 -0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_001_g7" type="box" pos="0.0520 -0.0034 0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_001_g8" type="box" pos="1.9312 0.0066 -0.0000" size="0.0280 0.4464 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_001_g9" type="box" pos="1.9692 -0.0034 -0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_001_g10" type="box" pos="-1.9312 0.0066 0.0000" size="0.0280 0.4464 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_001_g11" type="box" pos="-1.8931 -0.0034 0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+    </body>
+    <body name="shelfe_01_002" pos="4.7316 -4.8272 1.3360" quat="1.000000 0 0 0.000000">
+      <geom name="shelfe_01_002_g0" type="box" pos="-1.9312 -0.0000 0.3629" size="0.0280 0.4399 0.9638" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_002_g1" type="box" pos="1.9406 0.0000 0.3629" size="0.0374 0.4399 0.9638" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_002_g2" type="box" pos="-0.0000 0.0000 -0.9438" size="1.9580 0.4399 0.3629" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_002_g3" type="box" pos="-0.0000 -0.4296 0.0000" size="1.9580 0.0103 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_002_g4" type="box" pos="-0.0000 0.0000 1.3167" size="1.9580 0.4399 0.0100" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_002_g5" type="box" pos="-0.0000 0.4464 0.0000" size="1.9580 0.0134 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_002_g6" type="box" pos="-0.0041 -0.0034 -0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_002_g7" type="box" pos="0.0520 -0.0034 0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_002_g8" type="box" pos="1.9312 0.0066 -0.0000" size="0.0280 0.4464 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_002_g9" type="box" pos="1.9692 -0.0034 -0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_002_g10" type="box" pos="-1.9312 0.0066 0.0000" size="0.0280 0.4464 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_002_g11" type="box" pos="-1.8931 -0.0034 0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+    </body>
+    <body name="shelfe_01_003" pos="4.7316 -8.6652 1.3360" quat="1.000000 0 0 0.000000">
+      <geom name="shelfe_01_003_g0" type="box" pos="-1.9312 -0.0000 0.3629" size="0.0280 0.4399 0.9638" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_003_g1" type="box" pos="1.9406 0.0000 0.3629" size="0.0374 0.4399 0.9638" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_003_g2" type="box" pos="-0.0000 0.0000 -0.9438" size="1.9580 0.4399 0.3629" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_003_g3" type="box" pos="-0.0000 -0.4296 0.0000" size="1.9580 0.0103 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_003_g4" type="box" pos="-0.0000 0.0000 1.3167" size="1.9580 0.4399 0.0100" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_003_g5" type="box" pos="-0.0000 0.4464 0.0000" size="1.9580 0.0134 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_003_g6" type="box" pos="-0.0041 -0.0034 -0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_003_g7" type="box" pos="0.0520 -0.0034 0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_003_g8" type="box" pos="1.9312 0.0066 -0.0000" size="0.0280 0.4464 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_003_g9" type="box" pos="1.9692 -0.0034 -0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_003_g10" type="box" pos="-1.9312 0.0066 0.0000" size="0.0280 0.4464 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfe_01_003_g11" type="box" pos="-1.8931 -0.0034 0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+    </body>
+    <body name="shelfd_01_001" pos="4.7316 -1.2428 1.3360" quat="1.000000 0 0 0.000000">
+      <geom name="shelfd_01_001_g0" type="box" pos="-1.9312 -0.0000 0.3629" size="0.0280 0.4399 0.9638" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_001_g1" type="box" pos="1.9406 0.0000 0.3629" size="0.0374 0.4399 0.9638" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_001_g2" type="box" pos="-0.0000 0.0000 -0.9438" size="1.9580 0.4399 0.3629" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_001_g3" type="box" pos="-0.0000 -0.4296 0.0000" size="1.9580 0.0103 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_001_g4" type="box" pos="-0.0000 0.0000 1.3167" size="1.9580 0.4399 0.0100" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_001_g5" type="box" pos="-0.0000 0.4464 0.0000" size="1.9580 0.0134 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_001_g6" type="box" pos="-0.0041 -0.0034 -0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_001_g7" type="box" pos="0.0520 -0.0034 0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_001_g8" type="box" pos="1.9312 0.0066 -0.0000" size="0.0280 0.4464 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_001_g9" type="box" pos="1.9692 -0.0034 -0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_001_g10" type="box" pos="-1.9312 0.0066 0.0000" size="0.0280 0.4464 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_001_g11" type="box" pos="-1.8931 -0.0034 0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+    </body>
+    <body name="shelfd_01_002" pos="4.7316 -3.0387 1.3360" quat="1.000000 0 0 0.000000">
+      <geom name="shelfd_01_002_g0" type="box" pos="-1.9312 -0.0000 0.3629" size="0.0280 0.4399 0.9638" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_002_g1" type="box" pos="1.9406 0.0000 0.3629" size="0.0374 0.4399 0.9638" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_002_g2" type="box" pos="-0.0000 0.0000 -0.9438" size="1.9580 0.4399 0.3629" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_002_g3" type="box" pos="-0.0000 -0.4296 0.0000" size="1.9580 0.0103 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_002_g4" type="box" pos="-0.0000 0.0000 1.3167" size="1.9580 0.4399 0.0100" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_002_g5" type="box" pos="-0.0000 0.4464 0.0000" size="1.9580 0.0134 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_002_g6" type="box" pos="-0.0041 -0.0034 -0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_002_g7" type="box" pos="0.0520 -0.0034 0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_002_g8" type="box" pos="1.9312 0.0066 -0.0000" size="0.0280 0.4464 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_002_g9" type="box" pos="1.9692 -0.0034 -0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_002_g10" type="box" pos="-1.9312 0.0066 0.0000" size="0.0280 0.4464 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_002_g11" type="box" pos="-1.8931 -0.0034 0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+    </body>
+    <body name="shelfd_01_003" pos="4.7316 -6.7507 1.3360" quat="1.000000 0 0 0.000000">
+      <geom name="shelfd_01_003_g0" type="box" pos="-1.9312 -0.0000 0.3629" size="0.0280 0.4399 0.9638" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_003_g1" type="box" pos="1.9406 0.0000 0.3629" size="0.0374 0.4399 0.9638" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_003_g2" type="box" pos="-0.0000 0.0000 -0.9438" size="1.9580 0.4399 0.3629" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_003_g3" type="box" pos="-0.0000 -0.4296 0.0000" size="1.9580 0.0103 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_003_g4" type="box" pos="-0.0000 0.0000 1.3167" size="1.9580 0.4399 0.0100" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_003_g5" type="box" pos="-0.0000 0.4464 0.0000" size="1.9580 0.0134 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_003_g6" type="box" pos="-0.0041 -0.0034 -0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_003_g7" type="box" pos="0.0520 -0.0034 0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_003_g8" type="box" pos="1.9312 0.0066 -0.0000" size="0.0280 0.4464 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_003_g9" type="box" pos="1.9692 -0.0034 -0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_003_g10" type="box" pos="-1.9312 0.0066 0.0000" size="0.0280 0.4464 1.3067" rgba="0.85 0.45 0.1 1"/>
+      <geom name="shelfd_01_003_g11" type="box" pos="-1.8931 -0.0034 0.0000" size="0.0100 0.4364 1.3067" rgba="0.85 0.45 0.1 1"/>
+    </body>
+    <body name="bucket_01_020" pos="0.4334 9.6317 0.7070" quat="0.709801 0 0 -0.704402">
+      <geom name="bucket_01_020_g0" type="box" pos="0.0000 0.0017 -0.6921" size="0.4492 0.5814 0.0100" rgba="0.2 0.4 0.8 1"/>
+      <geom name="bucket_01_020_g1" type="box" pos="0.0000 0.0000 0.7121" size="0.4705 0.6112 0.0100" rgba="0.2 0.4 0.8 1"/>
+      <geom name="bucket_01_020_g2" type="box" pos="0.0000 -0.5955 0.0000" size="0.4705 0.0157 0.7021" rgba="0.2 0.4 0.8 1"/>
+      <geom name="bucket_01_020_g3" type="box" pos="0.4599 0.0000 0.0000" size="0.0107 0.6112 0.7021" rgba="0.2 0.4 0.8 1"/>
+      <geom name="bucket_01_020_g4" type="box" pos="0.0000 0.5972 0.0000" size="0.4705 0.0140 0.7021" rgba="0.2 0.4 0.8 1"/>
+      <geom name="bucket_01_020_g5" type="box" pos="-0.4599 0.0000 0.0000" size="0.0107 0.6112 0.7021" rgba="0.2 0.4 0.8 1"/>
+    </body>
+    <body name="bucket_01_021" pos="-1.8321 -6.3752 0.7070" quat="0.709801 0 0 -0.704402">
+      <geom name="bucket_01_021_g0" type="box" pos="0.0000 0.0017 -0.6921" size="0.4492 0.5814 0.0100" rgba="0.2 0.4 0.8 1"/>
+      <geom name="bucket_01_021_g1" type="box" pos="0.0000 0.0000 0.7121" size="0.4705 0.6112 0.0100" rgba="0.2 0.4 0.8 1"/>
+      <geom name="bucket_01_021_g2" type="box" pos="0.0000 -0.5955 0.0000" size="0.4705 0.0157 0.7021" rgba="0.2 0.4 0.8 1"/>
+      <geom name="bucket_01_021_g3" type="box" pos="0.4599 0.0000 0.0000" size="0.0107 0.6112 0.7021" rgba="0.2 0.4 0.8 1"/>
+      <geom name="bucket_01_021_g4" type="box" pos="0.0000 0.5972 0.0000" size="0.4705 0.0140 0.7021" rgba="0.2 0.4 0.8 1"/>
+      <geom name="bucket_01_021_g5" type="box" pos="-0.4599 0.0000 0.0000" size="0.0107 0.6112 0.7021" rgba="0.2 0.4 0.8 1"/>
+    </body>
+    <body name="bucket_01_022" pos="0.4334 8.5900 0.7070" quat="0.709801 0 0 -0.704402">
+      <geom name="bucket_01_022_g0" type="box" pos="0.0000 0.0017 -0.6921" size="0.4492 0.5814 0.0100" rgba="0.2 0.4 0.8 1"/>
+      <geom name="bucket_01_022_g1" type="box" pos="0.0000 0.0000 0.7121" size="0.4705 0.6112 0.0100" rgba="0.2 0.4 0.8 1"/>
+      <geom name="bucket_01_022_g2" type="box" pos="0.0000 -0.5955 0.0000" size="0.4705 0.0157 0.7021" rgba="0.2 0.4 0.8 1"/>
+      <geom name="bucket_01_022_g3" type="box" pos="0.4599 0.0000 0.0000" size="0.0107 0.6112 0.7021" rgba="0.2 0.4 0.8 1"/>
+      <geom name="bucket_01_022_g4" type="box" pos="0.0000 0.5972 0.0000" size="0.4705 0.0140 0.7021" rgba="0.2 0.4 0.8 1"/>
+      <geom name="bucket_01_022_g5" type="box" pos="-0.4599 0.0000 0.0000" size="0.0107 0.6112 0.7021" rgba="0.2 0.4 0.8 1"/>
+    </body>
+    <body name="clutteringa_01_016" pos="5.7042 8.6173 0.5553" quat="1.000000 0 0 0.000000">
+      <geom name="clutteringa_01_016_g0" type="box" pos="-0.1562 -0.1003 -0.5328" size="0.7848 0.9005 0.0100" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_016_g1" type="box" pos="-0.1562 -0.1003 0.5528" size="0.7848 0.9005 0.0100" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_016_g2" type="box" pos="-0.1562 -0.9909 0.0000" size="0.7848 0.0100 0.5428" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_016_g3" type="box" pos="0.7756 -0.1003 0.0000" size="0.3048 0.9005 0.5428" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_016_g4" type="box" pos="-0.1562 0.8102 0.0000" size="0.7848 0.0100 0.5428" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_016_g5" type="box" pos="-0.9591 -0.1003 0.0000" size="0.1213 0.9005 0.5428" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_016_g6" type="box" pos="0.6508 0.3421 -0.1894" size="0.3516 0.1162 0.3534" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_016_g7" type="box" pos="0.6455 0.7213 -0.1794" size="0.3463 0.2830 0.3634" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_016_g8" type="box" pos="0.8264 -0.4616 -0.1894" size="0.2540 0.0302 0.3534" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_016_g9" type="box" pos="1.0414 -0.1004 -0.1894" size="0.0390 0.3310 0.3534" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_016_g10" type="box" pos="0.7756 -0.1305 -0.1894" size="0.3048 0.3612 0.3534" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_016_g11" type="box" pos="-0.9591 -0.0602 -0.1894" size="0.1213 0.2642 0.3534" rgba="0.7 0.6 0.4 1"/>
+    </body>
+    <body name="clutteringa_01_017" pos="3.4047 8.6173 0.5553" quat="1.000000 0 0 0.000000">
+      <geom name="clutteringa_01_017_g0" type="box" pos="-0.1562 -0.1003 -0.5328" size="0.7848 0.9005 0.0100" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_017_g1" type="box" pos="-0.1562 -0.1003 0.5528" size="0.7848 0.9005 0.0100" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_017_g2" type="box" pos="-0.1562 -0.9909 0.0000" size="0.7848 0.0100 0.5428" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_017_g3" type="box" pos="0.7756 -0.1003 0.0000" size="0.3048 0.9005 0.5428" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_017_g4" type="box" pos="-0.1562 0.8102 0.0000" size="0.7848 0.0100 0.5428" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_017_g5" type="box" pos="-0.9591 -0.1003 0.0000" size="0.1213 0.9005 0.5428" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_017_g6" type="box" pos="0.6508 0.3421 -0.1894" size="0.3516 0.1162 0.3534" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_017_g7" type="box" pos="0.6455 0.7213 -0.1794" size="0.3463 0.2830 0.3634" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_017_g8" type="box" pos="0.8264 -0.4616 -0.1894" size="0.2540 0.0302 0.3534" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_017_g9" type="box" pos="1.0414 -0.1004 -0.1894" size="0.0390 0.3310 0.3534" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_017_g10" type="box" pos="0.7756 -0.1305 -0.1894" size="0.3048 0.3612 0.3534" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_017_g11" type="box" pos="-0.9591 -0.0602 -0.1894" size="0.1213 0.2642 0.3534" rgba="0.7 0.6 0.4 1"/>
+    </body>
+    <body name="clutteringa_01_018" pos="-1.4908 5.2264 0.5553" quat="0.702713 0 0 -0.711473">
+      <geom name="clutteringa_01_018_g0" type="box" pos="-0.1562 -0.1003 -0.5328" size="0.7848 0.9005 0.0100" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_018_g1" type="box" pos="-0.1562 -0.1003 0.5528" size="0.7848 0.9005 0.0100" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_018_g2" type="box" pos="-0.1562 -0.9909 0.0000" size="0.7848 0.0100 0.5428" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_018_g3" type="box" pos="0.7756 -0.1003 0.0000" size="0.3048 0.9005 0.5428" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_018_g4" type="box" pos="-0.1562 0.8102 0.0000" size="0.7848 0.0100 0.5428" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_018_g5" type="box" pos="-0.9591 -0.1003 0.0000" size="0.1213 0.9005 0.5428" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_018_g6" type="box" pos="0.6508 0.3421 -0.1894" size="0.3516 0.1162 0.3534" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_018_g7" type="box" pos="0.6455 0.7213 -0.1794" size="0.3463 0.2830 0.3634" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_018_g8" type="box" pos="0.8264 -0.4616 -0.1894" size="0.2540 0.0302 0.3534" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_018_g9" type="box" pos="1.0414 -0.1004 -0.1894" size="0.0390 0.3310 0.3534" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_018_g10" type="box" pos="0.7756 -0.1305 -0.1894" size="0.3048 0.3612 0.3534" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringa_01_018_g11" type="box" pos="-0.9591 -0.0602 -0.1894" size="0.1213 0.2642 0.3534" rgba="0.7 0.6 0.4 1"/>
+    </body>
+    <body name="clutteringc_01_027" pos="3.3250 3.8224 0.8981" quat="0.709551 0 0 0.704654">
+      <geom name="clutteringc_01_027_g0" type="box" pos="0.0000 0.0000 -0.8702" size="0.8867 1.0299 0.0100" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_027_g1" type="box" pos="0.0000 0.0000 0.8902" size="0.8867 1.0299 0.0100" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_027_g2" type="box" pos="0.0000 -1.0199 0.0000" size="0.8867 0.0100 0.8802" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_027_g3" type="box" pos="0.8967 0.0000 0.0000" size="0.0100 1.0299 0.8802" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_027_g4" type="box" pos="0.0000 1.0399 0.0000" size="0.8867 0.0100 0.8802" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_027_g5" type="box" pos="-0.8767 0.0000 0.0000" size="0.0100 1.0299 0.8802" rgba="0.7 0.6 0.4 1"/>
+    </body>
+    <body name="clutteringc_01_028" pos="5.5417 3.8165 0.8945" quat="0.702711 0 0 -0.711475">
+      <geom name="clutteringc_01_028_g0" type="box" pos="0.0000 0.0000 -0.8702" size="0.8867 1.0299 0.0100" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_028_g1" type="box" pos="0.0000 0.0000 0.8902" size="0.8867 1.0299 0.0100" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_028_g2" type="box" pos="0.0000 -1.0199 0.0000" size="0.8867 0.0100 0.8802" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_028_g3" type="box" pos="0.8967 0.0000 0.0000" size="0.0100 1.0299 0.8802" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_028_g4" type="box" pos="0.0000 1.0399 0.0000" size="0.8867 0.0100 0.8802" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_028_g5" type="box" pos="-0.8767 0.0000 0.0000" size="0.0100 1.0299 0.8802" rgba="0.7 0.6 0.4 1"/>
+    </body>
+    <body name="clutteringc_01_029" pos="5.3842 6.1372 0.9102" quat="-0.004204 0 0 0.999991">
+      <geom name="clutteringc_01_029_g0" type="box" pos="0.0000 0.0000 -0.8702" size="0.8867 1.0299 0.0100" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_029_g1" type="box" pos="0.0000 0.0000 0.8902" size="0.8867 1.0299 0.0100" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_029_g2" type="box" pos="0.0000 -1.0199 0.0000" size="0.8867 0.0100 0.8802" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_029_g3" type="box" pos="0.8967 0.0000 0.0000" size="0.0100 1.0299 0.8802" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_029_g4" type="box" pos="0.0000 1.0399 0.0000" size="0.8867 0.0100 0.8802" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_029_g5" type="box" pos="-0.8767 0.0000 0.0000" size="0.0100 1.0299 0.8802" rgba="0.7 0.6 0.4 1"/>
+    </body>
+    <body name="clutteringc_01_030" pos="3.2360 6.1372 0.9102" quat="-0.004204 0 0 0.999991">
+      <geom name="clutteringc_01_030_g0" type="box" pos="0.0000 0.0000 -0.8702" size="0.8867 1.0299 0.0100" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_030_g1" type="box" pos="0.0000 0.0000 0.8902" size="0.8867 1.0299 0.0100" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_030_g2" type="box" pos="0.0000 -1.0199 0.0000" size="0.8867 0.0100 0.8802" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_030_g3" type="box" pos="0.8967 0.0000 0.0000" size="0.0100 1.0299 0.8802" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_030_g4" type="box" pos="0.0000 1.0399 0.0000" size="0.8867 0.0100 0.8802" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_030_g5" type="box" pos="-0.8767 0.0000 0.0000" size="0.0100 1.0299 0.8802" rgba="0.7 0.6 0.4 1"/>
+    </body>
+    <body name="clutteringc_01_031" pos="-1.5737 2.3020 0.8945" quat="0.004201 0 0 -0.999991">
+      <geom name="clutteringc_01_031_g0" type="box" pos="0.0000 0.0000 -0.8702" size="0.8867 1.0299 0.0100" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_031_g1" type="box" pos="0.0000 0.0000 0.8902" size="0.8867 1.0299 0.0100" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_031_g2" type="box" pos="0.0000 -1.0199 0.0000" size="0.8867 0.0100 0.8802" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_031_g3" type="box" pos="0.8967 0.0000 0.0000" size="0.0100 1.0299 0.8802" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_031_g4" type="box" pos="0.0000 1.0399 0.0000" size="0.8867 0.0100 0.8802" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_031_g5" type="box" pos="-0.8767 0.0000 0.0000" size="0.0100 1.0299 0.8802" rgba="0.7 0.6 0.4 1"/>
+    </body>
+    <body name="clutteringc_01_032" pos="-1.2196 9.4070 0.8945" quat="0.709551 0 0 0.704654">
+      <geom name="clutteringc_01_032_g0" type="box" pos="0.0000 0.0000 -0.8702" size="0.8867 1.0299 0.0100" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_032_g1" type="box" pos="0.0000 0.0000 0.8902" size="0.8867 1.0299 0.0100" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_032_g2" type="box" pos="0.0000 -1.0199 0.0000" size="0.8867 0.0100 0.8802" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_032_g3" type="box" pos="0.8967 0.0000 0.0000" size="0.0100 1.0299 0.8802" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_032_g4" type="box" pos="0.0000 1.0399 0.0000" size="0.8867 0.0100 0.8802" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringc_01_032_g5" type="box" pos="-0.8767 0.0000 0.0000" size="0.0100 1.0299 0.8802" rgba="0.7 0.6 0.4 1"/>
+    </body>
+    <body name="clutteringd_01_005" pos="-1.6347 -7.8118 0.7593" quat="1.000000 0 0 0.000000">
+      <geom name="clutteringd_01_005_g0" type="box" pos="0.0000 0.7708 0.0000" size="0.5084 0.0100 0.7458" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringd_01_005_g1" type="box" pos="0.0000 -0.7508 0.0000" size="0.5084 0.0100 0.7458" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringd_01_005_g2" type="box" pos="0.0000 0.0000 -0.7358" size="0.5084 0.7608 0.0100" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringd_01_005_g3" type="box" pos="0.5184 0.0000 0.0000" size="0.0100 0.7608 0.7458" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringd_01_005_g4" type="box" pos="0.0000 0.0000 0.7558" size="0.5084 0.7608 0.0100" rgba="0.7 0.6 0.4 1"/>
+      <geom name="clutteringd_01_005_g5" type="box" pos="-0.4984 0.0000 0.0000" size="0.0100 0.7608 0.7458" rgba="0.7 0.6 0.4 1"/>
+    </body>
+    <body name="trashcanc_01_002" pos="-1.5924 7.7154 0.6706" quat="1.000000 0 0 0.000000">
+      <geom name="trashcanc_01_002_g0" type="box" pos="0.0000 -0.4226 0.4874" size="0.7395 0.0318 0.1502" rgba="0.3 0.3 0.3 1"/>
+      <geom name="trashcanc_01_002_g1" type="box" pos="0.6578 0.0000 -0.0481" size="0.0205 0.3907 0.3853" rgba="0.3 0.3 0.3 1"/>
+      <geom name="trashcanc_01_002_g2" type="box" pos="0.0000 0.0000 0.6476" size="0.7395 0.4544 0.0100" rgba="0.3 0.3 0.3 1"/>
+      <geom name="trashcanc_01_002_g3" type="box" pos="0.0000 -0.3746 -0.0481" size="0.6783 0.0162 0.3853" rgba="0.3 0.3 0.3 1"/>
+      <geom name="trashcanc_01_002_g4" type="box" pos="0.7189 0.0000 0.4874" size="0.0406 0.4544 0.1502" rgba="0.3 0.3 0.3 1"/>
+      <geom name="trashcanc_01_002_g5" type="box" pos="0.5201 0.0100 -0.5355" size="0.1213 0.3684 0.1021" rgba="0.3 0.3 0.3 1"/>
+      <geom name="trashcanc_01_002_g6" type="box" pos="-0.6578 0.0000 -0.0481" size="0.0205 0.3907 0.3853" rgba="0.3 0.3 0.3 1"/>
+      <geom name="trashcanc_01_002_g7" type="box" pos="-0.7089 0.0000 0.4874" size="0.0306 0.4544 0.1502" rgba="0.3 0.3 0.3 1"/>
+      <geom name="trashcanc_01_002_g8" type="box" pos="0.0000 0.0000 -0.4234" size="0.6373 0.3584 0.0100" rgba="0.3 0.3 0.3 1"/>
+      <geom name="trashcanc_01_002_g9" type="box" pos="-0.5081 0.0100 -0.5355" size="0.1293 0.3684 0.1021" rgba="0.3 0.3 0.3 1"/>
+      <geom name="trashcanc_01_002_g10" type="box" pos="0.0000 0.4326 0.4874" size="0.7395 0.0418 0.1502" rgba="0.3 0.3 0.3 1"/>
+      <geom name="trashcanc_01_002_g11" type="box" pos="0.0000 0.3746 -0.0481" size="0.6783 0.0162 0.3853" rgba="0.3 0.3 0.3 1"/>
+    </body>
+    <body name="palletjackb_01_001" pos="-0.2058 -9.4971 0.5182" quat="1.000000 0 0 0.000000">
+      <geom name="palletjackb_01_001_g0" type="box" pos="-0.4481 -0.1496 -0.3653" size="0.1323 0.1203 0.1170" rgba="0.8 0.2 0.2 1"/>
+      <geom name="palletjackb_01_001_g1" type="box" pos="-0.4481 0.1203 -0.3653" size="0.1323 0.1496 0.1170" rgba="0.8 0.2 0.2 1"/>
+      <geom name="palletjackb_01_001_g2" type="box" pos="0.1223 0.2028 -0.3734" size="0.4581 0.0871 0.0401" rgba="0.8 0.2 0.2 1"/>
+      <geom name="palletjackb_01_001_g3" type="box" pos="-0.2478 0.0000 -0.1559" size="0.0779 0.2699 0.1974" rgba="0.8 0.2 0.2 1"/>
+      <geom name="palletjackb_01_001_g4" type="box" pos="-0.3503 0.0100 0.0887" size="0.1867 0.0755 0.0499" rgba="0.8 0.2 0.2 1"/>
+      <geom name="palletjackb_01_001_g5" type="box" pos="-0.4214 -0.0000 -0.1559" size="0.1157 0.1157 0.1973" rgba="0.8 0.2 0.2 1"/>
+      <geom name="palletjackb_01_001_g6" type="box" pos="0.4543 0.1928 -0.4081" size="0.1462 0.0771 0.0749" rgba="0.8 0.2 0.2 1"/>
+      <geom name="palletjackb_01_001_g7" type="box" pos="0.1223 -0.1828 -0.3734" size="0.4581 0.0871 0.0401" rgba="0.8 0.2 0.2 1"/>
+      <geom name="palletjackb_01_001_g8" type="box" pos="-0.2578 -0.1677 -0.1559" size="0.0679 0.1022 0.1974" rgba="0.8 0.2 0.2 1"/>
+      <geom name="palletjackb_01_001_g9" type="box" pos="0.4543 -0.1928 -0.4081" size="0.1462 0.0771 0.0749" rgba="0.8 0.2 0.2 1"/>
+      <geom name="palletjackb_01_001_g10" type="box" pos="-0.3376 -0.0000 -0.2793" size="0.1676 0.1157 0.1054" rgba="0.8 0.2 0.2 1"/>
+      <geom name="palletjackb_01_001_g11" type="box" pos="-0.5022 0.0088 0.2602" size="0.0211 0.1529 0.2384" rgba="0.8 0.2 0.2 1"/>
+    </body>
+    <body name="wall_2" pos="7.0002 0.0000 4.5109" quat="1.000000 0 0 0.000000">
+      <geom name="wall_2_g0" type="box" pos="0.0000 0.0000 0.0000" size="0.0100 10.4533 4.5099" rgba="0.75 0.75 0.72 1"/>
+    </body>
+    <body name="wall_3" pos="0.0000 10.3971 4.5109" quat="1.000000 0 0 0.000000">
+      <geom name="wall_3_g0" type="box" pos="0.0000 0.0000 0.0000" size="6.9902 0.0762 4.5099" rgba="0.75 0.75 0.72 1"/>
+    </body>
+    <body name="wall_4" pos="-6.9802 0.0000 4.5109" quat="1.000000 0 0 0.000000">
+      <geom name="wall_4_g0" type="box" pos="0.0000 0.0000 0.0000" size="0.0100 10.4533 4.5099" rgba="0.75 0.75 0.72 1"/>
+    </body>
+    <body name="wall_5" pos="6.8614 0.0000 4.5109" quat="1.000000 0 0 0.000000">
+      <geom name="wall_5_g0" type="box" pos="0.0000 0.0000 0.0000" size="0.0100 10.3208 4.5099" rgba="0.75 0.75 0.72 1"/>
+    </body>
+    <body name="wall_6" pos="0.0000 -10.3771 4.5109" quat="1.000000 0 0 0.000000">
+      <geom name="wall_6_g0" type="box" pos="0.0000 0.0000 0.0000" size="6.9902 0.0762 4.5099" rgba="0.75 0.75 0.72 1"/>
+    </body>
+    <body name="wall_7" pos="-6.8514 0.0000 4.5109" quat="1.000000 0 0 0.000000">
+      <geom name="wall_7_g0" type="box" pos="0.0000 0.0000 0.0000" size="0.0100 10.3208 4.5099" rgba="0.75 0.75 0.72 1"/>
+    </body>
+  </worldbody>
+</mujoco>

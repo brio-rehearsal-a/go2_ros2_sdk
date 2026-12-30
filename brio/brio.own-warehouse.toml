@@ -1,0 +1,105 @@
+# Brio (https://www.getbrio.dev): tests the navigation half of this stack in simulation.
+# Nav2 + slam_toolbox + twist_mux run with this repository's own configuration files;
+# Brio stands in for the Go2 (odometry, laser scan, clock) and walks it from cmd_vel_out.
+benchmark = "bm_f13deff344ab"
+
+[[containers]]
+name = "nav"
+dockerfile = "docker/Dockerfile"
+context = "."
+command = ["bash", "-c", '''
+source /opt/ros/humble/setup.bash
+source /ros2_ws/install/setup.bash
+SHARE=$(ros2 pkg prefix --share go2_robot_sdk)
+
+# robot_state_publisher with the stack's URDF (as robot.launch.py does)
+python3 - "$SHARE/urdf/go2.urdf" <<'PY'
+import sys, yaml
+urdf = open(sys.argv[1]).read()
+yaml.safe_dump({"/**": {"ros__parameters": {"robot_description": urdf, "use_sim_time": True}}},
+               open("/tmp/rsp.yaml", "w"))
+PY
+
+# slam_toolbox, started here and again at each test (see [request]); it runs in its own
+# process group so that the request can stop exactly it
+cat > /tmp/slam.sh <<SH
+source /opt/ros/humble/setup.bash
+source /ros2_ws/install/setup.bash
+echo \$\$ > /tmp/slam.pid
+exec ros2 launch slam_toolbox online_async_launch.py slam_params_file:=$SHARE/config/mapper_params_online_async.yaml use_sim_time:=true
+SH
+
+# a one-line look at what the stack is being given (for the logs)
+cat > /tmp/look.py <<'PY'
+import math, sys, rclpy
+from rclpy.qos import qos_profile_sensor_data
+from sensor_msgs.msg import LaserScan
+from nav_msgs.msg import Odometry
+rclpy.init(); n = rclpy.create_node("brio_look"); got = {}
+n.create_subscription(LaserScan, "scan", lambda m: got.setdefault("scan", m), qos_profile_sensor_data)
+n.create_subscription(Odometry, "odom", lambda m: got.setdefault("odom", m), qos_profile_sensor_data)
+import time; t = time.time()
+while time.time() - t < 6 and len(got) < 2: rclpy.spin_once(n, timeout_sec=0.2)
+s, o = got.get("scan"), got.get("odom")
+if s:
+    f = [r for r in s.ranges if math.isfinite(r)]
+    print(f"[look {sys.argv[1]}] scan frame={s.header.frame_id} stamp={s.header.stamp.sec} beams={len(s.ranges)} finite={len(f)} min={min(f) if f else None} max={max(f) if f else None} range=[{s.range_min},{s.range_max}] angle=[{s.angle_min:.2f},{s.angle_max:.2f}]", flush=True)
+else: print(f"[look {sys.argv[1]}] no scan in 6 s", flush=True)
+if o: print(f"[look {sys.argv[1]}] odom {o.header.frame_id}->{o.child_frame_id} stamp={o.header.stamp.sec} x={o.pose.pose.position.x:.2f} y={o.pose.pose.position.y:.2f}", flush=True)
+else: print(f"[look {sys.argv[1]}] no odom in 6 s", flush=True)
+PY
+
+# what Brio runs at each test: on a test's first request (it carries "start") the robot
+# has been moved and odom is zero again, so the map is thrown away and SLAM starts over
+cat > /tmp/brio_request.sh <<'SH'
+source /opt/ros/humble/setup.bash
+source /ros2_ws/install/setup.bash
+echo "[brio_request] $1" > /proc/1/fd/1
+if echo "$1" | python3 -c 'import json,sys; sys.exit(0 if json.load(sys.stdin).get("start") else 1)'; then
+  [ -f /tmp/slam.pid ] && kill -9 -- -$(cat /tmp/slam.pid) 2>/dev/null
+  setsid nohup bash /tmp/slam.sh > /proc/1/fd/1 2>&1 < /dev/null &
+  setsid nohup bash -c 'sleep 2
+    ros2 service call /global_costmap/clear_entirely_global_costmap nav2_msgs/srv/ClearEntireCostmap > /dev/null
+    ros2 service call /local_costmap/clear_entirely_local_costmap nav2_msgs/srv/ClearEntireCostmap > /dev/null
+    python3 /tmp/look.py test' > /proc/1/fd/1 2>&1 < /dev/null &
+fi
+exit 0
+SH
+
+ros2 run robot_state_publisher robot_state_publisher --ros-args -r __node:=go2_robot_state_publisher --params-file /tmp/rsp.yaml &
+sleep 1
+ros2 run twist_mux twist_mux --ros-args --params-file $SHARE/config/twist_mux.yaml -p use_sim_time:=true &
+sleep 1
+# Nav2 composed in one process, as nav2_bringup does it: the container itself gets the
+# parameter file, or the costmaps (nodes inside controller_server and planner_server) run
+# on defaults. use_sim_time is switched on in a copy, as nav2's own launch rewrites it.
+sed 's/use_sim_time: [Ff]alse/use_sim_time: True/' $SHARE/config/nav2_params.yaml > /tmp/nav2_params.yaml
+ros2 run rclcpp_components component_container_isolated --ros-args -r __node:=nav2_container --params-file /tmp/nav2_params.yaml -p use_sim_time:=true &
+sleep 2
+setsid bash /tmp/slam.sh &
+sleep 2
+ros2 launch nav2_bringup navigation_launch.py params_file:=/tmp/nav2_params.yaml use_sim_time:=true use_composition:=True autostart:=true &
+(sleep 20; python3 /tmp/look.py warmup) &
+wait
+''']
+
+[ros2]
+frame_id = "base_link"
+wait_for = "none"
+
+[ros2.publish]
+odom = { type = "Odometry" }
+scan = { type = "LaserScan", body = "trunk", pos = [0.0, 0.0, 0.15], frame = "base_link", range_m = 20.0, beams = 360, hz = 10 }
+goal_pose = { type = "PoseStamped", after_s = 7 }
+
+[ros2.subscribe]
+cmd_vel_out = { type = "Twist", group = "base" }
+
+[request]
+container = "nav"
+command = ["bash", "/tmp/brio_request.sh"]
+timeout_s = 20
+
+[run.mujoco]
+real_time = true
+warmup_s = 45
