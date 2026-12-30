@@ -1,0 +1,77 @@
+# Brio (https://www.getbrio.dev): tests the navigation half of this stack in simulation.
+# Nav2 + slam_toolbox + twist_mux run with this repository's own configuration files;
+# Brio stands in for the Go2 (odometry, laser scan, clock) and walks it from cmd_vel_out.
+benchmark = "bm_f750df7883b2"
+
+[[containers]]
+name = "nav"
+dockerfile = "docker/Dockerfile"
+context = "."
+command = ["bash", "-c", '''
+source /opt/ros/humble/setup.bash
+source /ros2_ws/install/setup.bash
+SHARE=$(ros2 pkg prefix --share go2_robot_sdk)
+
+# robot_state_publisher with the stack's URDF (as robot.launch.py does)
+python3 - "$SHARE/urdf/go2.urdf" <<'PY'
+import sys, yaml
+urdf = open(sys.argv[1]).read()
+yaml.safe_dump({"/**": {"ros__parameters": {"robot_description": urdf, "use_sim_time": True}}},
+               open("/tmp/rsp.yaml", "w"))
+PY
+
+# slam_toolbox, started here and again at each test (see [request])
+cat > /tmp/slam.sh <<SH
+source /opt/ros/humble/setup.bash
+source /ros2_ws/install/setup.bash
+exec ros2 launch slam_toolbox online_async_launch.py slam_params_file:=$SHARE/config/mapper_params_online_async.yaml use_sim_time:=true
+SH
+
+# what Brio runs at each test: on a test's first request (it carries "start") the robot
+# has been moved and odom is zero again, so the map is thrown away and SLAM starts over
+cat > /tmp/brio_request.sh <<'SH'
+source /opt/ros/humble/setup.bash
+source /ros2_ws/install/setup.bash
+echo "[brio_request] $1" > /proc/1/fd/1
+if echo "$1" | python3 -c 'import json,sys; sys.exit(0 if json.load(sys.stdin).get("start") else 1)'; then
+  pkill -f '[o]nline_async_launch'; pkill -f '[a]sync_slam_toolbox_node'
+  setsid nohup bash /tmp/slam.sh > /proc/1/fd/1 2>&1 &
+  setsid nohup bash -c 'sleep 3
+    ros2 service call /global_costmap/clear_entirely_global_costmap nav2_msgs/srv/ClearEntireCostmap
+    ros2 service call /local_costmap/clear_entirely_local_costmap nav2_msgs/srv/ClearEntireCostmap' > /proc/1/fd/1 2>&1 &
+fi
+exit 0
+SH
+
+ros2 run robot_state_publisher robot_state_publisher --ros-args -r __node:=go2_robot_state_publisher --params-file /tmp/rsp.yaml &
+sleep 1
+ros2 run twist_mux twist_mux --ros-args --params-file $SHARE/config/twist_mux.yaml -p use_sim_time:=true &
+sleep 1
+ros2 run rclcpp_components component_container_isolated --ros-args -r __node:=nav2_container -p use_sim_time:=true &
+sleep 2
+bash /tmp/slam.sh &
+sleep 2
+ros2 launch nav2_bringup navigation_launch.py params_file:=$SHARE/config/nav2_params.yaml use_sim_time:=true use_composition:=True autostart:=true &
+wait
+''']
+
+[ros2]
+frame_id = "base_link"
+wait_for = "none"
+
+[ros2.publish]
+odom = { type = "Odometry" }
+scan = { type = "LaserScan", body = "trunk", pos = [0.0, 0.0, 0.15], frame = "base_link", range_m = 20.0, beams = 360, hz = 10 }
+goal_pose = { type = "PoseStamped", after_s = 8 }
+
+[ros2.subscribe]
+cmd_vel_out = { type = "Twist", group = "base" }
+
+[request]
+container = "nav"
+command = ["bash", "/tmp/brio_request.sh"]
+timeout_s = 20
+
+[run.mujoco]
+real_time = true
+warmup_s = 45

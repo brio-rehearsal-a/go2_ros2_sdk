@@ -27,6 +27,10 @@ COPY . /ros2_ws/src
 # Install Python requirements (with numpy constraint)
 RUN cd src && pip install -r requirements.txt
 
+# requirements.txt pulls a newer setuptools than apt's python3-packaging can serve,
+# and colcon build then fails (canonicalize_version ... strip_trailing_zero): keep Humble's
+RUN pip install 'setuptools==59.6.0'
+
 # Install ROS dependencies
 RUN . /opt/ros/${ROS_DISTRO}/setup.sh && \
     rosdep install --from-paths src --ignore-src -r -y
