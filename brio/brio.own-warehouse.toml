@@ -1,7 +1,7 @@
 # Brio (https://www.getbrio.dev): tests the navigation half of this stack in simulation.
 # Nav2 + slam_toolbox + twist_mux run with this repository's own configuration files;
 # Brio stands in for the Go2 (odometry, laser scan, clock) and walks it from cmd_vel_out.
-benchmark = "bm_f13deff344ab"
+benchmark = "bm_695725fc7a14"
 
 [[containers]]
 name = "nav"
