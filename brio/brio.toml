@@ -1,7 +1,7 @@
 # Brio (https://www.getbrio.dev): tests the navigation half of this stack in simulation.
 # Nav2 + slam_toolbox + twist_mux run with this repository's own configuration files;
 # Brio stands in for the Go2 (odometry, laser scan, clock) and walks it from cmd_vel_out.
-benchmark = "bm_f750df7883b2"
+benchmark = "bm_df2b78300569"
 
 [[containers]]
 name = "nav"
@@ -86,7 +86,7 @@ wait_for = "none"
 [ros2.publish]
 odom = { type = "Odometry" }
 scan = { type = "LaserScan", body = "trunk", pos = [0.0, 0.0, 0.15], frame = "base_link", range_m = 20.0, beams = 360, hz = 10 }
-goal_pose = { type = "PoseStamped", after_s = 5 }
+goal_pose = { type = "PoseStamped", after_s = 7 }
 
 [ros2.subscribe]
 cmd_vel_out = { type = "Twist", group = "base" }
