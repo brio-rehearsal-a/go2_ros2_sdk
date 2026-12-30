@@ -1,7 +1,7 @@
 # Brio (https://www.getbrio.dev): tests the navigation half of this stack in simulation.
 # Nav2 + slam_toolbox + twist_mux run with this repository's own configuration files;
 # Brio stands in for the Go2 (odometry, laser scan, clock) and walks it from cmd_vel_out.
-benchmark = "bm_df2b78300569"
+benchmark = "bm_7de0dca17c8f"
 
 [[containers]]
 name = "nav"
@@ -70,11 +70,15 @@ ros2 run robot_state_publisher robot_state_publisher --ros-args -r __node:=go2_r
 sleep 1
 ros2 run twist_mux twist_mux --ros-args --params-file $SHARE/config/twist_mux.yaml -p use_sim_time:=true &
 sleep 1
-ros2 run rclcpp_components component_container_isolated --ros-args -r __node:=nav2_container -p use_sim_time:=true &
+# Nav2 composed in one process, as nav2_bringup does it: the container itself gets the
+# parameter file, or the costmaps (nodes inside controller_server and planner_server) run
+# on defaults. use_sim_time is switched on in a copy, as nav2's own launch rewrites it.
+sed 's/use_sim_time: [Ff]alse/use_sim_time: True/' $SHARE/config/nav2_params.yaml > /tmp/nav2_params.yaml
+ros2 run rclcpp_components component_container_isolated --ros-args -r __node:=nav2_container --params-file /tmp/nav2_params.yaml -p use_sim_time:=true &
 sleep 2
 setsid bash /tmp/slam.sh &
 sleep 2
-ros2 launch nav2_bringup navigation_launch.py params_file:=$SHARE/config/nav2_params.yaml use_sim_time:=true use_composition:=True autostart:=true &
+ros2 launch nav2_bringup navigation_launch.py params_file:=/tmp/nav2_params.yaml use_sim_time:=true use_composition:=True autostart:=true &
 (sleep 20; python3 /tmp/look.py warmup) &
 wait
 ''']
